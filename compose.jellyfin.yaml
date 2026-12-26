@@ -22,7 +22,7 @@ services:
         source: store-media
         target: /config
         volume:
-          subpath: configs
+          subpath: configs/jellyfin/config
       - type: volume
         source: store-media
         target: /media
