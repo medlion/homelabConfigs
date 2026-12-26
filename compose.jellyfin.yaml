@@ -20,7 +20,7 @@ services:
     volumes:
       - type: volume
         source: store-media
-        target: /config
+        target: /configs
         volume:
           subpath: config
       - type: volume
