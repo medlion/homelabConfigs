@@ -1,0 +1,91 @@
+include:
+  - docker-compose.volumes.yaml
+services:
+    transmission:
+    cpus: 1
+    image: linuxserver/transmission
+    container_name: transmission
+    environment:
+      - PUID=0
+      - PGID=0
+      - TZ=Africa/Johannesburg
+    volumes:
+      - /mnt/yolosolo/configs/transmission:/config
+      - /mnt/yolosolo/downloads:/downloads
+      - /mnt/yolosolo/watch/watch:/watch
+    restart: unless-stopped
+    ports:
+      - 9091:9091
+    depends_on:
+      - prowlarr
+
+  sonarr:
+    image: linuxserver/sonarr
+    container_name: sonarr
+    environment:
+      - PUID=0
+      - PGID=0
+      - TZ=Africa/Johannesburg
+    volumes:
+      - /mnt/yolosolo/configs/sonarr:/config
+      - /mnt/orcsstrongtogether/media/series:/tv #optional
+      - /mnt/yolosolo/downloads:/downloads #optional
+    ports:
+      - 8989:8989
+    depends_on:
+      - prowlarr
+    restart: unless-stopped
+
+  radarr:
+    image: linuxserver/radarr
+    container_name: radarr
+    environment:
+      - PUID=0
+      - PGID=0
+      - TZ=Africa/Johannesburg
+    volumes:
+      - /mnt/yolosolo/configs/radarr:/config
+      - /mnt/orcsstrongtogether/media/movies:/movies #optional
+      - /mnt/yolosolo/downloads:/downloads #optional
+    ports:
+      - 7878:7878
+    depends_on:
+      - prowlarr
+    restart: unless-stopped
+
+  prowlarr:
+    image: linuxserver/prowlarr
+    container_name: prowlarr
+    environment:
+      - PUID=0
+      - PGID=0
+      - TZ=Africa/Johannesburg
+    volumes:
+      - /mnt/yolosolo/configs/prowlarr/:/config
+    ports:
+      - 9696:9696
+    restart: unless-stopped
+
+  bazarr:
+    image: linuxserver/bazarr
+    container_name: bazarr
+    environment:
+      - PUID=0
+      - PGID=0
+      - TZ=Africa/Johannesburg
+    volumes:
+      - /mnt/yolosolo/configs/bazarr:/config
+      - /mnt/orcsstrongtogether/media/movies:/movies #optional
+      - /mnt/orcsstrongtogether/media/series:/tv #optional
+    ports:
+      - 6767:6767
+    depends_on:
+      - prowlarr
+    restart: unless-stopped
+
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr
+    container_name: flaresolverr
+    ports:
+      - 8191:8191
+    restart: unless-stopped

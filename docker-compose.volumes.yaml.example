@@ -1,0 +1,14 @@
+volumes:
+  store-media:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: # PATH TO MEDIA
+
+  download-media:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: # PATH TO MEDIA
