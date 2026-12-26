@@ -1,5 +1,5 @@
 include:
-  - docker-compose.volumes.yaml
+  - compose.volumes.yaml
 services:
   jellyfin:
     image: jellyfin/jellyfin
