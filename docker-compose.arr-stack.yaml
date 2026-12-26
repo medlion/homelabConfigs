@@ -1,5 +1,5 @@
 include:
-  - docker-compose.volumes.yaml
+  - compose.volumes.yaml
 services:
     transmission:
     cpus: 1
